@@ -1,0 +1,16 @@
+{
+  "name": "fenglin-campus",
+  "version": "7.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "node tools/bundle.mjs",
+    "pack": "python3 tools/pack.py",
+    "web": "python3 tools/pack.py --web",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,555 @@
+[
+ {"id": "site-city", "name": "校外街区、街道、绿地（按开放地图，白模）", "type": "site", "path": "site/city", "names": ["远景"], "note": "来自 OpenStreetMap；没有高度数据的楼按类型估高。"},
+ {
+  "id": "site-surroundings",
+  "name": "校外楼和四季园（白模）",
+  "type": "site",
+  "path": "site/surroundings",
+  "names": [
+   "周边",
+   "四季园"
+  ],
+  "note": "校外建筑只做白模，高度要对。"
+ },
+ {
+  "id": "site-roads-outside",
+  "name": "东安路和斜土路",
+  "type": "site",
+  "path": "site/roads-outside",
+  "names": [
+   "东安路",
+   "斜土路",
+   "碰撞体 东安路"
+  ]
+ },
+ {
+  "id": "site-fence",
+  "name": "围墙和铁艺围栏",
+  "type": "site",
+  "path": "site/fence",
+  "names": [
+   "围栏",
+   "围墙"
+  ]
+ },
+ {
+  "id": "site-trees",
+  "name": "树木",
+  "type": "site",
+  "path": "site/trees",
+  "names": [
+   "Canopy",
+   "Trunk",
+   "小乔木",
+   "棕榈",
+   "苏铁"
+  ]
+ },
+ {
+  "id": "site-shrubs",
+  "name": "灌木、绿篱、爬藤",
+  "type": "site",
+  "path": "site/shrubs",
+  "names": [
+   "灌木",
+   "绿篱"
+  ]
+ },
+ {
+  "id": "site-ground",
+  "name": "地面、草坪、校内道路",
+  "type": "site",
+  "path": "site/ground",
+  "exact": [
+   "West",
+   "East",
+   "Study ground"
+  ],
+  "names": [
+   "校内道路",
+   "人行石道",
+   "Rear service",
+   "宿舍与体育馆之间",
+   "宽路",
+   "体育馆西侧",
+   "树池"
+  ],
+  "note": "地下空间的标高写在这个模块里（pits）。"
+ },
+ {
+  "id": "site-vehicles",
+  "name": "汽车、自行车、电瓶车",
+  "type": "site",
+  "path": "site/vehicles",
+  "names": [
+   "碰撞体 车辆"
+  ],
+  "note": "车辆模型本体在 assets/vehicles.gz，这里只有摆放位置。"
+ },
+ {
+  "id": "w-dorm-canteen",
+  "name": "学生公寓东西楼、食堂、通道、下沉广场",
+  "type": "building",
+  "path": "buildings/w-dorm-canteen",
+  "area": [
+   -93,
+   60,
+   -99,
+   -47
+  ]
+ },
+ {
+  "id": "w-library",
+  "name": "康泉图书馆",
+  "type": "building",
+  "path": "buildings/w-library",
+  "area": [
+   -54,
+   -12,
+   -40,
+   52
+  ]
+ },
+ {
+  "id": "w-sac",
+  "name": "学生体育活动中心",
+  "type": "building",
+  "path": "buildings/w-sac",
+  "area": [
+   -109,
+   -66,
+   16,
+   57
+  ]
+ },
+ {
+  "id": "w-lab-animal",
+  "name": "实验动物楼",
+  "type": "building",
+  "path": "buildings/w-lab-animal",
+  "area": [
+   -172,
+   -122,
+   22,
+   57
+  ]
+ },
+ {
+  "id": "w-teaching-1",
+  "name": "第一教学楼",
+  "type": "building",
+  "path": "buildings/w-teaching-1",
+  "area": [
+   -109,
+   -77,
+   -36,
+   -20
+  ]
+ },
+ {
+  "id": "w-teaching-2",
+  "name": "第二教学楼",
+  "type": "building",
+  "path": "buildings/w-teaching-2",
+  "area": [
+   -173,
+   -114,
+   -41,
+   11
+  ]
+ },
+ {
+  "id": "w-continuing-edu",
+  "name": "继续教育学院",
+  "type": "building",
+  "path": "buildings/w-continuing-edu",
+  "area": [
+   -125,
+   -108,
+   -48,
+   -24
+  ]
+ },
+ {
+  "id": "w-stadium",
+  "name": "综合体育馆和操场",
+  "type": "building",
+  "path": "buildings/w-stadium",
+  "area": [
+   73,
+   147,
+   -198,
+   -47
+  ]
+ },
+ {
+  "id": "w-05-union",
+  "name": "留学生公寓、民族餐厅",
+  "type": "building",
+  "path": "buildings/w-05-union",
+  "area": [
+   76,
+   125,
+   117,
+   143
+  ]
+ },
+ {
+  "id": "w-06-culture",
+  "name": "西六号楼 文化中心",
+  "type": "building",
+  "path": "buildings/w-06-culture",
+  "area": [
+   69,
+   115,
+   73,
+   118
+  ]
+ },
+ {
+  "id": "w-07",
+  "name": "西七号楼",
+  "type": "building",
+  "path": "buildings/w-07",
+  "area": [
+   -51,
+   66,
+   64,
+   126
+  ]
+ },
+ {
+  "id": "w-08-public-health",
+  "name": "西八号楼 公共卫生学院",
+  "type": "building",
+  "path": "buildings/w-08-public-health",
+  "area": [
+   -173,
+   -71,
+   78,
+   116
+  ]
+ },
+ {
+  "id": "w-13",
+  "name": "西十三号楼",
+  "type": "building",
+  "path": "buildings/w-13",
+  "area": [
+   -175,
+   -116,
+   -70,
+   -53
+  ]
+ },
+ {
+  "id": "w-20",
+  "name": "西二十号楼（小宿舍）",
+  "type": "building",
+  "path": "buildings/w-20",
+  "area": [
+   -144,
+   -98,
+   -117,
+   -97
+  ]
+ },
+ {
+  "id": "w-21",
+  "name": "西二十一号楼（小宿舍）",
+  "type": "building",
+  "path": "buildings/w-21",
+  "area": [
+   -174,
+   -144.5,
+   -117,
+   -97
+  ]
+ },
+ {
+  "id": "w-express",
+  "name": "快递服务中心",
+  "type": "building",
+  "path": "buildings/w-express",
+  "area": [
+   -11,
+   13,
+   128,
+   141
+  ]
+ },
+ {
+  "id": "w-shops",
+  "name": "学生文印中心一排小店",
+  "type": "building",
+  "path": "buildings/w-shops",
+  "area": [
+   9,
+   75,
+   -124,
+   -112
+  ]
+ },
+ {
+  "id": "e-01",
+  "name": "东一号楼",
+  "type": "building",
+  "path": "buildings/e-01",
+  "area": [
+   203,
+   323,
+   76,
+   128
+  ]
+ },
+ {
+  "id": "e-02-fuxing",
+  "name": "复星楼（一号科研楼）",
+  "type": "building",
+  "path": "buildings/e-02-fuxing",
+  "area": [
+   281,
+   348,
+   143,
+   171
+  ]
+ },
+ {
+  "id": "e-03-zhidao",
+  "name": "治道楼",
+  "type": "building",
+  "path": "buildings/e-03-zhidao",
+  "area": [
+   162,
+   203,
+   146,
+   184
+  ]
+ },
+ {
+  "id": "e-03",
+  "name": "东三号楼",
+  "type": "building",
+  "path": "buildings/e-03",
+  "area": [
+   159,
+   211,
+   45,
+   62
+  ]
+ },
+ {
+  "id": "e-04",
+  "name": "东四号楼",
+  "type": "building",
+  "path": "buildings/e-04",
+  "area": [
+   160,
+   212,
+   20,
+   40
+  ]
+ },
+ {
+  "id": "e-05",
+  "name": "东五号楼",
+  "type": "building",
+  "path": "buildings/e-05",
+  "area": [
+   163,
+   211,
+   -13,
+   6
+  ]
+ },
+ {
+  "id": "e-05-forensic",
+  "name": "法医楼",
+  "type": "building",
+  "path": "buildings/e-05-forensic",
+  "area": [
+   284,
+   324,
+   53,
+   86
+  ]
+ },
+ {
+  "id": "e-07-mingdao",
+  "name": "明道楼",
+  "type": "building",
+  "path": "buildings/e-07-mingdao",
+  "area": [
+   221,
+   275,
+   -9,
+   52
+  ]
+ },
+ {
+  "id": "e-09",
+  "name": "东九号楼",
+  "type": "building",
+  "path": "buildings/e-09",
+  "area": [
+   286,
+   322,
+   37,
+   53
+  ]
+ },
+ {
+  "id": "e-11",
+  "name": "东十一号楼",
+  "type": "building",
+  "path": "buildings/e-11",
+  "area": [
+   294,
+   308,
+   201,
+   216
+  ]
+ },
+ {
+  "id": "e-research-a",
+  "name": "二号科研楼 A 栋",
+  "type": "building",
+  "path": "buildings/e-research-a",
+  "area": [
+   284,
+   344,
+   -93,
+   -18
+  ]
+ },
+ {
+  "id": "e-research-b",
+  "name": "二号科研楼 B 栋",
+  "type": "building",
+  "path": "buildings/e-research-b",
+  "area": [
+   282,
+   342,
+   -182,
+   -109
+  ]
+ },
+ {
+  "id": "w-cafe",
+  "name": "两楼通道旁咖啡店（可进）",
+  "type": "area",
+  "path": "areas/w-cafe",
+  "area": [
+   -36,
+   -24.3,
+   -86,
+   -74
+  ],
+  "names": [
+   "咖啡店",
+   "星巴克"
+  ],
+  "pad": 0.3
+ },
+ {
+  "id": "a-square",
+  "name": "同生广场：校名石、水池、水榭",
+  "type": "area",
+  "path": "areas/a-square",
+  "area": [
+   60,
+   126,
+   -46,
+   56
+  ]
+ },
+ {
+  "id": "a-oath",
+  "name": "誓言广场",
+  "type": "area",
+  "path": "areas/a-oath",
+  "area": [
+   158,
+   200,
+   70,
+   122
+  ],
+  "names": [
+   "宣誓广场",
+   "誓言广场",
+   "Oath"
+  ]
+ },
+ {
+  "id": "a-fuqing",
+  "name": "福庆草坪、颜福庆像",
+  "type": "area",
+  "path": "areas/a-fuqing",
+  "area": [
+   210,
+   286,
+   140,
+   184
+  ],
+  "names": [
+   "福庆",
+   "颜福庆",
+   "草坪车库",
+   "歌乐山"
+  ]
+ },
+ {
+  "id": "a-east-gate",
+  "name": "东校门",
+  "type": "area",
+  "path": "areas/a-east-gate",
+  "area": [
+   150,
+   164,
+   48,
+   78
+  ]
+ },
+ {
+  "id": "a-old-gate",
+  "name": "医学院路老校门",
+  "type": "area",
+  "path": "areas/a-old-gate",
+  "area": [
+   294,
+   301,
+   126,
+   146
+  ],
+  "names": [
+   "铁门"
+  ]
+ },
+ {
+  "id": "a-pergola",
+  "name": "西区木廊架院子",
+  "type": "area",
+  "path": "areas/a-pergola",
+  "area": [
+   -110,
+   -95,
+   -89,
+   -49
+  ],
+  "names": [
+   "木廊架"
+  ]
+ },
+ {
+  "id": "site-street-west",
+  "name": "西区路灯、长椅、牌子等",
+  "type": "site",
+  "path": "site/street-west"
+ },
+ {
+  "id": "site-street-east",
+  "name": "东区路灯、长椅、牌子等",
+  "type": "site",
+  "path": "site/street-east"
+ }
+]

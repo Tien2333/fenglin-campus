@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>枫林校区漫游</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#b9cbd8;font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d2420}
+canvas{position:fixed;inset:0;display:block}[hidden]{display:none!important}
+#menu{position:fixed;inset:0;display:flex;align-items:center;padding:4vh 5vw;background:linear-gradient(90deg,rgba(28,24,21,.86),rgba(28,24,21,.55) 45%,rgba(28,24,21,0) 75%);color:#f6f1e7;overflow:auto}
+.box{width:min(560px,100%);margin:auto 0}h1{font-size:clamp(34px,4.6vw,54px);line-height:1.15;margin:0 0 6px;font-weight:700}
+.sub{margin:0 0 22px;color:#ddd3c3}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#go{background:#a34a37;color:#fff;font-weight:700;font-size:19px;padding:13px 34px}#go:hover{background:#b8573f}#go:disabled{opacity:.6;cursor:wait}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:24px 0}dt{font-weight:700;white-space:nowrap}dd{margin:0;color:#e9e1d3}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 18px}#places button{background:rgba(255,255,255,.13);text-align:left;padding:9px 12px;font-weight:600}#places button:hover{background:rgba(255,255,255,.25)}
+kbd{display:inline-block;min-width:22px;margin-right:9px;text-align:center;font:700 13px/20px ui-monospace,monospace;background:rgba(0,0,0,.35);border-radius:4px}
+label{display:flex;gap:12px;align-items:center;color:#e9e1d3}input[type=range]{accent-color:#d98a5f;width:180px}
+#cross{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;mix-blend-mode:difference;opacity:.8;pointer-events:none}
+#info{position:fixed;left:18px;bottom:16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}#where{font-size:22px;font-weight:700}
+#hint{background:#15241dd9;padding:7px 14px;border-radius:20px;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none;white-space:nowrap;font-weight:600}
+#map{position:fixed;right:16px;top:16px;width:270px;border:3px solid rgba(255,255,255,.85);border-radius:6px;overflow:hidden;pointer-events:none}#map.big{width:min(88vw,118vh);right:50%;top:50%;transform:translate(50%,-50%)}
+#map img{display:block;width:100%}#mark{position:absolute;width:0;height:0;border:7px solid transparent;border-top:0;border-bottom:19px solid #d8301c;filter:drop-shadow(0 0 2px #fff)}
+#toast{position:fixed;left:50%;top:15%;transform:translateX(-50%);padding:9px 20px;border-radius:6px;background:rgba(28,24,21,.78);color:#fff;font-weight:700;font-size:19px;opacity:0;transition:opacity .3s;pointer-events:none}
+@media(max-width:760px){#places{grid-template-columns:1fr}#hint{bottom:78px;font-size:12px}}@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap" media="print" onload="this.media='all'">
+<style>
+body,body *{font-family:"Noto Sans SC","Source Han Sans SC","HarmonyOS Sans SC","MiSans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:900!important}
+#flOpen{background:#f8efda;color:#33251e;margin:8px 0;padding:9px 15px;min-height:44px}
+#flRules{--ink:#182e2b;--paper:#fffaf0;--accent:#86351f;color:var(--ink);background:var(--paper);width:min(760px,95vw);max-width:96vw;max-height:92vh;max-height:92dvh;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain;border:0;border-radius:16px;padding:clamp(16px,4vw,38px);padding-bottom:max(20px,env(safe-area-inset-bottom));font-size:clamp(15px,1.6vw,17px);line-height:1.88;box-shadow:0 20px 80px #0005}
+#flRules::backdrop{background:#0a171dc9}
+#flRules header span,#flFeedback{color:var(--accent)}
+#flRules h2{font-size:clamp(23px,4vw,34px);margin:8px 0 12px;line-height:1.3;outline:none}
+#flRules ol{padding-inline-start:1.6em}#flRules li{margin:8px 0}#flRules li::marker{color:var(--accent)}
+#flRules fieldset{min-width:0;border:1px solid currentColor;border-radius:10px;margin:12px 0;padding:8px}
+#flRules label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#flRules input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+.flBtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+#flRules button{min-height:48px;padding:9px;background:var(--accent);color:var(--paper);border:2px solid var(--accent)}
+#flRules button:first-child{color:var(--accent);background:transparent}
+#flRules :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.flBtns{grid-template-columns:minmax(0,1fr)}#flRules{overflow-x:clip}.box{min-width:0}}
+@media(prefers-color-scheme:dark){#flRules{--ink:#fff8e7;--paper:#142422;--accent:#ffb395}}
+@media(prefers-reduced-motion:reduce){#flRules *{transition:none;animation:none}}
+</style>
+</head><body>
+<div id="hud" hidden><div id="cross"></div><div id="info"><div id="where"></div><div id="mode"></div></div><div id="hint">WASD 移动　·　准星对准后右键标记　·　Esc 菜单</div><div id="map"><img alt="校园平面图，上方为北" src="data:image/jpeg;base64,@MAP@"><div id="mark"></div></div></div>
+<div id="toast" role="status"></div>
+<div id="menu"><div class="box"><h1>枫林校区漫游</h1><p class="sub">复旦大学上海医学院 · 校园漫游</p><button id="go" disabled>正在载入…</button><span id="load"></span><div><button id="flOpen">共建规则与参与方式</button></div>
+<dl><dt>右键</dt><dd>准星对准问题处，右键标记并写备注</dd><dt>鼠标</dt><dd>转动视角</dd><dt>W A S D</dt><dd>前后左右走，按住 Shift 跑</dd><dt>空格</dt><dd>跳；连按两下开始或结束飞行</dd><dt>F</dt><dd>飞行开关；飞行时空格上升，C 下降</dd><dt>M</dt><dd>放大地图</dd><dt>Esc</dt><dd>回到这里</dd></dl>
+<strong>直接去</strong><div id="places"></div><label>鼠标灵敏度<input id="sens" type="range" min=".3" max="2.5" step=".1" value="1"></label><label><input id="snd" type="checkbox" checked> 环境声（按 N 开关）</label><label>总音量<input id="vol" type="range" min="0" max="1.6" step=".1" value=".8"></label><label>风和树叶<input id="v_wind" type="range" min="0" max="1.6" step=".1" value="1"></label><label>鸟叫<input id="v_bird" type="range" min="0" max="1.6" step=".1" value="1"></label><label>车流<input id="v_car" type="range" min="0" max="1.6" step=".1" value="1"></label></div></div>
+<script type="text/plain" id="pvs">@PVS@</script><script type="application/json" id="labels">@LABELS@</script><img hidden alt="" id="tx_wave" src="data:image/webp;base64,@TX_wave@"><img hidden alt="" id="tx_banks" src="data:image/webp;base64,@TX_banks@"><img id="tx_nstone" src="data:image/webp;base64,@TX_nstone@" hidden alt=""><img id="tx_nstoneN" src="data:image/webp;base64,@TX_nstoneN@" hidden alt=""><img id="tx_brk2" src="data:image/webp;base64,@TX_brk2@" hidden alt=""><img id="tx_brk2N" src="data:image/webp;base64,@TX_brk2N@" hidden alt=""><img id="tx_ivyn" src="data:image/webp;base64,@TX_ivyn@" hidden alt=""><img id="tx_soil" src="data:image/webp;base64,@TX_soil@" hidden alt=""><img id="tx_soilN" src="data:image/webp;base64,@TX_soilN@" hidden alt=""><img id="tx_sky" src="data:image/webp;base64,@TX_sky@" hidden alt=""><img id="tx_gi" src="data:image/webp;base64,@TX_gi@" hidden alt=""><img id="tx_gia" src="data:image/webp;base64,@TX_gia@" hidden alt=""><img id="tx_brick" src="data:image/webp;base64,@TX_brick@" hidden alt=""><img id="tx_ivyl" src="data:image/webp;base64,@TX_ivyl@" hidden alt=""><img id="tx_ivyw" src="data:image/webp;base64,@TX_ivyw@" hidden alt=""><img id="tx_gcard" src="data:image/webp;base64,@TX_gcard@" hidden alt=""><img id="tx_asf" src="data:image/webp;base64,@TX_asf@" hidden alt=""><img id="tx_asfN" src="data:image/webp;base64,@TX_asfN@" hidden alt=""><img id="tx_sett" src="data:image/webp;base64,@TX_sett@" hidden alt=""><img id="tx_slab" src="data:image/webp;base64,@TX_slab@" hidden alt=""><img id="tx_gran" src="data:image/webp;base64,@TX_gran@" hidden alt=""><img id="tx_tile" src="data:image/webp;base64,@TX_tile@" hidden alt=""><img id="tx_grass" src="data:image/webp;base64,@TX_grass@" hidden alt=""><img id="tx_rock" src="data:image/webp;base64,@TX_rock@" hidden alt=""><img id="tx_plas" src="data:image/webp;base64,@TX_plas@" hidden alt=""><img id="tx_asph" src="data:image/webp;base64,@TX_asph@" hidden alt=""><img id="tx_conc" src="data:image/webp;base64,@TX_conc@" hidden alt=""><img id="tx_dark" src="data:image/webp;base64,@TX_dark@" hidden alt=""><img id="tx_darkN" src="data:image/webp;base64,@TX_darkN@" hidden alt=""><img id="tx_deck" src="data:image/webp;base64,@TX_deck@" hidden alt=""><img id="tx_deckN" src="data:image/webp;base64,@TX_deckN@" hidden alt=""><img id="tx_bark" src="data:image/webp;base64,@TX_bark@" hidden alt=""><img id="tx_bark2" src="data:image/webp;base64,@TX_bark2@" hidden alt=""><img id="tx_plat" src="data:image/webp;base64,@TX_plat@" hidden alt=""><img id="tx_wear" src="data:image/webp;base64,@TX_wear@" hidden alt=""><img id="tx_rockN" src="data:image/webp;base64,@TX_rockN@" hidden alt=""><img id="tx_road" src="data:image/webp;base64,@TX_road@" hidden alt=""><img id="tx_cem" src="data:image/webp;base64,@TX_cem@" hidden alt=""><img id="tx_cemN" src="data:image/webp;base64,@TX_cemN@" hidden alt=""><img id="tx_turf" src="data:image/webp;base64,@TX_turf@" hidden alt=""><img id="tx_leaf" src="data:image/webp;base64,@TX_leaf@" hidden alt=""><img id="tx_tuft" src="data:image/webp;base64,@TX_tuft@" hidden alt=""><img id="tx_fall" src="data:image/webp;base64,@TX_fall@" hidden alt=""><img id="tx_brickN" src="data:image/webp;base64,@TX_brickN@" hidden alt=""><img id="tx_settN" src="data:image/webp;base64,@TX_settN@" hidden alt=""><img id="tx_slabN" src="data:image/webp;base64,@TX_slabN@" hidden alt=""><img id="tx_tileN" src="data:image/webp;base64,@TX_tileN@" hidden alt=""><img id="tx_grassN" src="data:image/webp;base64,@TX_grassN@" hidden alt=""><img id="tx_asphN" src="data:image/webp;base64,@TX_asphN@" hidden alt=""><script id="veh" type="text/plain">@VEH@</script><script type="application/json" id="mods">@MODS@</script><dialog id="flRules" aria-labelledby="flTitle">
+<header><span>数字枫林　/　校友共建 · 02</span><h2 id="flTitle" tabindex="-1">一起把枫林还原得更准</h2></header>
+<section id="flBrief">
+<p>来逛校园？右键可以标错。分享前请检查截图和备注，避开人脸、病历与私人信息。</p>
+<ol><li>先认领，再修改。同一份模型同时只由一人编辑。</li><li>先查现场依据。注明年代、方向和推断，别把记忆直接当作尺寸。</li><li>挪楼先查入口、道路、树木和碰撞。发现冲突先协调，不能直接删树或盖一层路面。</li><li>提交同机位前后图、步行结果和性能变化。默认在个人副本修改，获批后可用主仓工作分支。合入主分支都要复核。</li></ol>
+<div class="flBtns"><button id="flVisit">只逛校园</button><button id="flJoin">参与修改 · 阅读规则</button></div>
+</section>
+<section id="flQuiz" hidden>
+<p>先在 Issues 搜地点并确认可写模块。共用地面、道路和相邻地块要一起协调。扩区先交边界白模，默认关闭。保留原模型和未改区对照，未测项写明原因。</p>
+<form id="flCheck">
+<fieldset><legend>1　移动入口后，小路穿过一棵树。怎么处理？</legend>
+<label><input type="radio" name="road" value="a" required>先删树，避免碰撞</label>
+<label><input type="radio" name="road" value="b">核对实景和归属，协调后修接缝并复走</label></fieldset>
+<fieldset><legend>2　如何交付给大家？</legend>
+<label><input type="radio" name="pr" value="a" required>提交 PR，附依据、对照图和性能记录</label>
+<label><input type="radio" name="pr" value="b">直接覆盖主分支，等别人反馈</label></fieldset>
+<label><input type="checkbox" required>我会遵守共建规则，不上传私人或未经授权的资料。</label>
+<p id="flFeedback" role="alert"></p><div class="flBtns"><button type="button" id="flBack">返回</button><button>确认并查看共建步骤</button></div></form>
+</section>
+<section id="flReady" hidden><p>共建规则 R2 已确认。此记录仅存于当前浏览器，不授予仓库权限。</p>
+<ol><li>在仓库 Issues 查重，认领地点和模块。查阅 docs/MODULES.md 与 CONTRIBUTING.md。</li><li>默认 Fork 仓库并新建分支。获批开发者可以直接在主仓开工作分支。把任务号、可改模块、只读邻居和验收机位交给 AI，先读 AGENTS.md。</li><li>复走原路线，在 PR 中填写 R2、证据与实测结果，等待复核。此页面用于查看和标错，模型在 Blender 中编辑。</li></ol>
+<p><strong>想直接参与开发？</strong> 到仓库 Issues → New issue 选择「申请私下联系与主仓写权限」。初审通过后，负责人会通过你 GitHub 主页已有的公开联系渠道主动联系。请勿在申请中留下私人联系方式。接受邀请后才能直接写入主仓工作分支，合并仍须 PR。</p>
+<div class="flBtns"><button id="flAgain">重读规则</button><button id="flDone">回到漫游菜单</button></div></section>
+</dialog>
+<script>
+(()=>{
+ const el=id=>document.getElementById('fl'+id), d=el('Rules'),key='fenglin.rules.R2';
+ let state='';try{state=localStorage.getItem(key)||''}catch{}
+ function save(v){state=v;try{localStorage.setItem(key,v)}catch{}}
+ function show(name){for(const n of ['Brief','Quiz','Ready'])el(n).hidden=n!==name;
+ el('Title').textContent={Brief:'一起把枫林还原得更准',Quiz:'修改前，先确认两件事',Ready:'从一处小修改开始'}[name];
+ if(!d.open)d.showModal();d.scrollTop=0;el('Title').focus()}
+ d.oncancel=e=>{e.preventDefault();if(el('Brief').hidden)show('Brief')};
+ window.addEventListener('keydown',e=>{if(d.open)e.stopImmediatePropagation()},true);
+ el('Visit').onclick=()=>{if(state!=='joined')save('visit');d.close()};
+ el('Join').onclick=()=>show(state==='joined'?'Ready':'Quiz');
+ el('Back').onclick=el('Again').onclick=()=>show('Brief');
+ el('Done').onclick=()=>d.close();
+ el('Open').onclick=()=>show('Brief');
+ el('Check').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget);
+ if(f.get('road')!=='b'||f.get('pr')!=='a'){el('Feedback').textContent='请再核对。冲突先协调，改动经 PR 复核。';return}
+ el('Feedback').textContent='';save('joined');show('Ready')};
+ if(!['joined','visit'].includes(state)&&!/^#(bench|shots|walk|pvs)(=|$)/.test(location.hash))show('Brief')
+})();
+</script>
+<script type="module">@JS@</script></body></html>
