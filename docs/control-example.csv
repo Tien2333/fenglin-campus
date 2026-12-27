@@ -1,0 +1,7 @@
+id,kind,u,v,x,y
+c1,control,0,0,10,50
+c2,control,200,0,30,50
+c3,control,0,200,10,30
+c4,control,200,200,30,30
+h1,check,100,100,20,40
+p1,target,150,120,,
