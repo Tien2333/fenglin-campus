@@ -1,0 +1,12 @@
+{
+  "id": "w-express",
+  "name": "快递服务中心",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -11,
+    13,
+    128,
+    141
+  ]
+}

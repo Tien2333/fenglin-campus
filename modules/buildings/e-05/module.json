@@ -1,0 +1,12 @@
+{
+  "id": "e-05",
+  "name": "东五号楼",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    163,
+    211,
+    -13,
+    6
+  ]
+}

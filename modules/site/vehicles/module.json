@@ -1,0 +1,7 @@
+{
+  "id": "site-vehicles",
+  "name": "汽车、自行车、电瓶车",
+  "type": "site",
+  "pack": "shell.bin.gz",
+  "note": "车辆模型本体在 assets/vehicles.gz，这里只有摆放位置。"
+}

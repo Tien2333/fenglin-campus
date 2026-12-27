@@ -1,0 +1,12 @@
+{
+  "id": "a-oath",
+  "name": "誓言广场",
+  "type": "area",
+  "pack": "shell.bin.gz",
+  "area": [
+    158,
+    200,
+    70,
+    122
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "w-library",
+  "name": "康泉图书馆",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -54,
+    -12,
+    -40,
+    52
+  ]
+}

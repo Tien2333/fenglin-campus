@@ -1,0 +1,12 @@
+{
+  "id": "e-05-forensic",
+  "name": "法医楼",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    284,
+    324,
+    53,
+    86
+  ]
+}

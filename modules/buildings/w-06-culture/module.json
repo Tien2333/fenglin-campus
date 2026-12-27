@@ -1,0 +1,12 @@
+{
+  "id": "w-06-culture",
+  "name": "西六号楼 文化中心",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    69,
+    115,
+    73,
+    118
+  ]
+}

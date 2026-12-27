@@ -1,0 +1,12 @@
+{
+  "id": "w-lab-animal",
+  "name": "实验动物楼",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -172,
+    -122,
+    22,
+    57
+  ]
+}

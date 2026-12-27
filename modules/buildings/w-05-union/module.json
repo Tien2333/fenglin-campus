@@ -1,0 +1,12 @@
+{
+  "id": "w-05-union",
+  "name": "留学生公寓、民族餐厅",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    76,
+    125,
+    117,
+    143
+  ]
+}

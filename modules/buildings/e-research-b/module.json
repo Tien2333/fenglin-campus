@@ -1,0 +1,12 @@
+{
+  "id": "e-research-b",
+  "name": "二号科研楼 B 栋",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    282,
+    342,
+    -182,
+    -109
+  ]
+}

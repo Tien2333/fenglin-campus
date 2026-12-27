@@ -1,0 +1,12 @@
+{
+  "id": "a-pergola",
+  "name": "西区木廊架院子",
+  "type": "area",
+  "pack": "shell.bin.gz",
+  "area": [
+    -110,
+    -95,
+    -89,
+    -49
+  ]
+}

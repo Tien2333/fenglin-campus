@@ -1,0 +1,12 @@
+{
+  "id": "e-03-zhidao",
+  "name": "治道楼",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    162,
+    203,
+    146,
+    184
+  ]
+}

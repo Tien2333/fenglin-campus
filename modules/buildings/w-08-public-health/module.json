@@ -1,0 +1,12 @@
+{
+  "id": "w-08-public-health",
+  "name": "西八号楼 公共卫生学院",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -173,
+    -71,
+    78,
+    116
+  ]
+}

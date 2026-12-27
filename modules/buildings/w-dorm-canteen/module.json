@@ -1,0 +1,12 @@
+{
+  "id": "w-dorm-canteen",
+  "name": "学生公寓东西楼、食堂、通道、下沉广场",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -93,
+    60,
+    -99,
+    -47
+  ]
+}

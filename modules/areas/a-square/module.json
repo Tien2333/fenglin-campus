@@ -1,0 +1,12 @@
+{
+  "id": "a-square",
+  "name": "同生广场：校名石、水池、水榭",
+  "type": "area",
+  "pack": "shell.bin.gz",
+  "area": [
+    60,
+    126,
+    -46,
+    56
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "w-shops",
+  "name": "学生文印中心一排小店",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    9,
+    75,
+    -124,
+    -112
+  ]
+}

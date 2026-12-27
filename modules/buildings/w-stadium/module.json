@@ -1,0 +1,12 @@
+{
+  "id": "w-stadium",
+  "name": "综合体育馆和操场",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    73,
+    147,
+    -198,
+    -47
+  ]
+}

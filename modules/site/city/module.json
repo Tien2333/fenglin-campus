@@ -1,0 +1,7 @@
+{
+  "id": "site-city",
+  "name": "校外街区、街道、绿地（按开放地图，白模）",
+  "type": "site",
+  "pack": "shell.bin.gz",
+  "note": "来自 OpenStreetMap；没有高度数据的楼按类型估高。"
+}

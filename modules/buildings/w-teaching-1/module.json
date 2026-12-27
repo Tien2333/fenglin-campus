@@ -1,0 +1,12 @@
+{
+  "id": "w-teaching-1",
+  "name": "第一教学楼",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -109,
+    -77,
+    -36,
+    -20
+  ]
+}

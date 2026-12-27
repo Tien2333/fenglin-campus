@@ -1,0 +1,12 @@
+{
+  "id": "a-old-gate",
+  "name": "医学院路老校门",
+  "type": "area",
+  "pack": "shell.bin.gz",
+  "area": [
+    294,
+    301,
+    126,
+    146
+  ]
+}

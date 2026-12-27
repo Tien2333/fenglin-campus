@@ -1,0 +1,12 @@
+{
+  "id": "w-13",
+  "name": "西十三号楼",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -175,
+    -116,
+    -70,
+    -53
+  ]
+}

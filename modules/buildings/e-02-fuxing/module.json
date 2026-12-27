@@ -1,0 +1,12 @@
+{
+  "id": "e-02-fuxing",
+  "name": "复星楼（一号科研楼）",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    281,
+    348,
+    143,
+    171
+  ]
+}

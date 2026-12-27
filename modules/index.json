@@ -1,0 +1,146 @@
+{
+ "modules": [
+  {
+   "path": "site/city"
+  },
+  {
+   "path": "site/surroundings"
+  },
+  {
+   "path": "site/roads-outside"
+  },
+  {
+   "path": "site/fence"
+  },
+  {
+   "path": "site/trees"
+  },
+  {
+   "path": "site/shrubs"
+  },
+  {
+   "path": "site/ground"
+  },
+  {
+   "path": "site/vehicles"
+  },
+  {
+   "path": "buildings/w-dorm-canteen"
+  },
+  {
+   "path": "buildings/w-library"
+  },
+  {
+   "path": "buildings/w-sac"
+  },
+  {
+   "path": "buildings/w-lab-animal"
+  },
+  {
+   "path": "buildings/w-teaching-1"
+  },
+  {
+   "path": "buildings/w-teaching-2"
+  },
+  {
+   "path": "buildings/w-continuing-edu"
+  },
+  {
+   "path": "buildings/w-stadium"
+  },
+  {
+   "path": "buildings/w-05-union"
+  },
+  {
+   "path": "buildings/w-06-culture"
+  },
+  {
+   "path": "buildings/w-07"
+  },
+  {
+   "path": "buildings/w-08-public-health"
+  },
+  {
+   "path": "buildings/w-13"
+  },
+  {
+   "path": "buildings/w-20"
+  },
+  {
+   "path": "buildings/w-21"
+  },
+  {
+   "path": "buildings/w-express"
+  },
+  {
+   "path": "buildings/w-shops"
+  },
+  {
+   "path": "buildings/e-01"
+  },
+  {
+   "path": "buildings/e-02-fuxing"
+  },
+  {
+   "path": "buildings/e-03-zhidao"
+  },
+  {
+   "path": "buildings/e-03"
+  },
+  {
+   "path": "buildings/e-04"
+  },
+  {
+   "path": "buildings/e-05"
+  },
+  {
+   "path": "buildings/e-05-forensic"
+  },
+  {
+   "path": "buildings/e-07-mingdao"
+  },
+  {
+   "path": "buildings/e-09"
+  },
+  {
+   "path": "buildings/e-11"
+  },
+  {
+   "path": "buildings/e-research-a"
+  },
+  {
+   "path": "buildings/e-research-b"
+  },
+  {
+   "path": "areas/w-cafe"
+  },
+  {
+   "path": "areas/a-square"
+  },
+  {
+   "path": "areas/a-oath"
+  },
+  {
+   "path": "areas/a-fuqing"
+  },
+  {
+   "path": "areas/a-east-gate"
+  },
+  {
+   "path": "areas/a-old-gate"
+  },
+  {
+   "path": "areas/a-pergola"
+  },
+  {
+   "path": "site/street-west"
+  },
+  {
+   "path": "site/street-east"
+  },
+  {
+   "path": "interiors/_template",
+   "enabled": false
+  }
+ ]
+}

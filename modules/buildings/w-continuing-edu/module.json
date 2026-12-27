@@ -1,0 +1,12 @@
+{
+  "id": "w-continuing-edu",
+  "name": "继续教育学院",
+  "type": "building",
+  "pack": "shell.bin.gz",
+  "area": [
+    -125,
+    -108,
+    -48,
+    -24
+  ]
+}

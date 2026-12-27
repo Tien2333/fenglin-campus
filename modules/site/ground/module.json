@@ -1,0 +1,7 @@
+{
+  "id": "site-ground",
+  "name": "地面、草坪、校内道路",
+  "type": "site",
+  "pack": "shell.bin.gz",
+  "note": "地下空间的标高写在这个模块里（pits）。"
+}
